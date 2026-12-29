@@ -1,0 +1,160 @@
+---
+import {getCollection,render} from 'astro:content';
+import {links,formKey} from '../site.js';
+import {Image} from 'astro:assets';
+import kunjPhoto from '../../public/kunj-2026.jpg'
+import kunjGrad from '../../public/kunj-graduation.jpg'
+import calgary from '../../public/calgary.webp'
+import '../styles/global.css';
+const projects=(await getCollection('projects')).sort((a: { data: { order: number; }; },b: { data: { order: number; }; })=>a.data.order-b.data.order);
+const shown=await Promise.all(projects.map(async (p: any)=>({p,Content:(await render(p)).Content})));
+const filters=['All','Featured',...new Set(projects.map((p: { data: { category: any; }; })=>p.data.category))];
+const colors=['#F57E6F','#162644','#B5CEE6','#c9a15a','#6b7f6a','#e8e2d6','#8f4a3c'];
+---
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Kunj, software developer</title>
+        <meta name="description" content="Projects and contact details for Kunj, a software developer in Calgary.">
+        <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Geist:wght@400;500&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <header>
+            <canvas id="c" aria-hidden="true"></canvas>
+            <div class="wrap" style="position:relative">
+                <nav>
+                    <strong>Kunj</strong>
+                    <span>
+                        <a href="#work">Work</a>
+                        <a href="#about">About</a>
+                        <a href="#contact">Contact</a>
+                        <button id="motion" type="button">Motion</button>
+                    </span>
+                </nav>
+                <div class="hero">
+                    <div>
+                        <h1 id="h">Kunj builds software.</h1>
+                        <p>Software development student in Calgary, looking for a Summer 2027 internship.</p>
+                        <a class="btn" href="#work">View work</a>
+                        <a class="btn p" href="#contact">Contact me</a>
+                        {links.map(l=><a class="btn" href={l.url}>{l.name}</a>)}
+                    </div>
+                    <div class="pic me" data-face>
+                        <Image src={kunjPhoto} alt="Kunj, software developer" width={600} height={600} />
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="mq">
+            <div id="mq"></div>
+        </div>
+        <main class="wrap">
+            <section id="about">
+                <div class="two">
+                    <div class="pic rv" style="height:320px">
+                        <Image src={kunjGrad} alt="Kunj, Graduation" width={600} height={600} />
+                    </div>
+                    <div class="rv">
+                        <h2>About me</h2>
+                        <p>I love building things that fix real problems and make a genuine impact. I’m always learning new technologies, and I enjoy figuring out how things work along the way. Next, I want to keep taking on challenging projects with people I can learn from.</p>
+                    </div>
+                </div>
+            </section>
+            <section id="work">
+                <h2 class="rv">Selected work</h2>
+                <div class="filters" id="filters">
+                    {filters.map((f,i)=><button aria-pressed={i?'false':'true'}>{f}</button>)}
+                </div>
+                <div class="room rv" id="room"><div class="win"></div>
+                    <div class="sun"></div><div class="floor"></div>
+                    <div class="chair"></div><div class="unit"></div>
+                    <div class="title" aria-live="polite">
+                        <h3 id="tt"></h3>
+                        <p id="td"></p>
+                        <p>Tap the record to open it.</p>
+                    </div>
+                    <button class="sleeve" id="sleeve">
+                        <span class="disc"><i></i></span>
+                        <span class="cover" id="cover"></span>
+                    </button>
+                    <div class="shelf" id="shelf">
+                        {projects.map((p: { id: unknown; data: { title: unknown; summary: unknown; category: unknown; featured: any; }; },i: number)=><button class="bk" aria-pressed="false" data-id={p.id} data-title={p.data.title} data-summary={p.data.summary} data-category={p.data.category} data-featured={String(p.data.featured)} style={`--c:${colors[i%7]};--t:${[1,4,6].includes(i%7)?'#fff':'#162644'};--h:${128+i*37%28}px`}>{p.data.title}</button>)}
+                    </div>
+                    <div class="show" id="show" hidden></div>
+                </div>
+            </section>
+            <section>
+                <h2 class="rv">Tools I use</h2>
+                <div id="skills" class="rv"></div>
+            </section>
+            <section>
+                <h2 class="rv">My path</h2>
+                <div class="line" id="line">
+                    <i></i>
+                    <div class="stop rv">
+                        <h3>BTech in Software Development</h3>
+                        <p>The next step after the diploma. SAIT.</p>
+                    </div>
+                    <div class="stop rv">
+                        <h3>Software Development diploma</h3>
+                        <p>SAIT, Calgary.</p>
+                    </div>
+                    <div class="stop rv">
+                        <h3>Sales associate</h3>
+                        <p>West Coast Kids, part-time.</p>
+                    </div>
+                </div>
+            </section>
+            <section id="contact">
+                <div class="two">
+                    <div class="rv">
+                        <h2>Contact me</h2>
+                        <p>Have a role or a project in mind? Send a note.</p>
+                        <div class="pic" style="height:200px;margin-top:20px">
+                            <Image src={calgary} alt="Calgary" width={600} height={600} />
+                        </div>
+                    </div>
+                    <form id="form" class="rv" novalidate data-key={formKey}>
+                        <input type="hidden" name="access_key" value={formKey}/>
+                        <div class="f">
+                            <input id="n" name="name" placeholder=" " required>
+                            <label for="n">Your name</label>
+                        </div>
+                        <div class="f">
+                            <input id="e" name="email" type="email" placeholder=" " required>
+                            <label for="e">Email</label>
+                        </div>
+                        <div class="f">
+                            <textarea id="m" name="message" rows="5" placeholder=" " required></textarea>
+                            <label for="m">Message</label>
+                        </div>
+                        <button class="btn p">Send message</button>
+                        <p id="msg" aria-live="polite"></p>
+                    </form>
+                </div>
+            </section>
+            {shown.map(({p,Content})=>
+                <template id={'p-'+p.id}>
+                    <h3>{p.data.title}</h3>
+                    <p>{p.data.summary}</p>
+                    <div class="shots">{p.data.images.length===0?<>
+                    <div class="pic eq" aria-hidden="true">
+                        {Array.from({length:16},(_,i)=><i style={`--d:${(i*7)%11/10}s`}/>)}
+                    </div>
+                    <div class="pic lp" aria-hidden="true">
+                        <i/>
+                    </div>
+                    <div class="pic sea" aria-hidden="true">
+                        <i/><i/>
+                    </div></>:
+                    p.data.images.map((src: string | null | undefined)=>
+                    <div class="pic"><img class="ph" src={src} alt={p.data.title+' screenshot'} loading="lazy"/></div>)}
+                    </div>
+                    <Content/>
+                    {p.data.repo&&<a href={p.data.repo}>Code</a>}{p.data.github&&<a href={p.data.github} target="_blank" rel="noopener">View on GitHub</a>}<p><button class="btn">Back to the room</button></p></template>)}
+        </main>
+        <script src="../scripts/main.js"></script>
+    </body>
+</html>

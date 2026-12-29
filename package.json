@@ -1,0 +1,14 @@
+{
+ "name": "portfolio",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "dev": "astro dev",
+  "build": "astro build",
+  "deploy": "astro build && wrangler deploy"
+ },
+ "dependencies": {
+  "astro": "^5.15.9",
+  "wrangler": "4.172.1"
+ }
+}
