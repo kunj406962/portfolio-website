@@ -4,7 +4,7 @@ summary: PyTorch, MediaPipe, OpenCV, computer vision
 category: Machine Learning
 order: 3
 featured: true
-images: []
+images: [asl-finger-speller-1.png, asl-finger-speller-2.png, asl-finger-speller.gif]
 github: 
 ---
 **Problem:** Recognize static ASL fingerspelling letters live from a webcam and turn it into a game.
